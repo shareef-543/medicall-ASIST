@@ -17,9 +17,6 @@ concurrency:
 
 jobs:
   deploy:
-    environment:
-      name: github-pages
-      url: https://shareef-543.github.io/medicall-ASIST/
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
