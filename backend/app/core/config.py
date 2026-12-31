@@ -14,6 +14,19 @@ class Settings(BaseSettings):
 
     # Database
     DATABASE_URL: str = "postgresql+psycopg://medicall_user:medicall_password@localhost:5432/medicall_db"
+    DB_SCHEMA: Union[str, None] = None
+
+    @field_validator("DB_SCHEMA", mode="before")
+    @classmethod
+    def validate_db_schema(cls, v: Union[str, None]) -> Union[str, None]:
+        if v is None:
+            return None
+        clean_v = str(v).strip()
+        if not clean_v:
+            return None
+        if not clean_v.isidentifier():
+            raise ValueError("DB_SCHEMA must be a valid SQL identifier.")
+        return clean_v
 
     @field_validator("DATABASE_URL", mode="before")
     @classmethod

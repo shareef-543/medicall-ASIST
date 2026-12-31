@@ -7,6 +7,8 @@ from app.core.config import settings
 connect_args = {}
 if settings.DATABASE_URL.startswith("sqlite"):
     connect_args["check_same_thread"] = False
+elif settings.DB_SCHEMA:
+    connect_args["options"] = f"-csearch_path={settings.DB_SCHEMA}"
 
 engine = create_engine(
     settings.DATABASE_URL,
